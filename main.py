@@ -20,6 +20,7 @@ async def main(request: Request):
             "messages": [{"role": "user", "content": user_text}],
         }
     )
+    print("RAW RESPONSE FROM DEEPSEEK:", response.json())
     answer = response.json()["choices"][0]["message"]["content"]
 
     return {
